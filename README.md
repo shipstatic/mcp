@@ -56,7 +56,7 @@ In Zed's settings file:
 
 ### VS Code
 
-Install [ShipStatic for VS Code](https://marketplace.visualstudio.com/items?itemName=shipstatic.ship-vscode). The server is built in, with no config at all.
+Install [Ship](https://marketplace.visualstudio.com/items?itemName=shipstatic.ship-vscode), the ShipStatic extension. In Cursor, Windsurf and other editors built on VS Code, it comes from [Open VSX](https://open-vsx.org/extension/shipstatic/ship-vscode). The server is built in, with no config at all.
 
 ### Then just ask
 
@@ -162,7 +162,7 @@ The [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=
 | Surface | Reach it |
 |---------|----------|
 | **[CLI and SDK](https://github.com/shipstatic/ship)** | `npx @shipstatic/ship ./dist` |
-| **[VS Code](https://marketplace.visualstudio.com/items?itemName=shipstatic.ship-vscode)** | Search "ShipStatic" in the Marketplace |
+| **[VS Code](https://marketplace.visualstudio.com/items?itemName=shipstatic.ship-vscode)** | Search "ShipStatic" in the Extensions view; also on [Open VSX](https://open-vsx.org/extension/shipstatic/ship-vscode) |
 | **[Plugin](https://github.com/shipstatic/plugin)** | Install it in Cursor, Claude Code, Codex or Gemini CLI |
 | **[OpenCode](https://github.com/shipstatic/opencode)** | `opencode plugin add opencode-shipstatic` |
 | **[Antigravity](https://github.com/shipstatic/antigravity)** | `agy plugin install https://github.com/shipstatic/antigravity` |
