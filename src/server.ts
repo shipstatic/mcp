@@ -30,7 +30,7 @@ const D = DESCRIPTION_BLOCKS;
 // The shared blocks, around stdio's own two sentences.
 const INSTRUCTIONS = `${B.opening} ${B.accountLater}
 
-To deploy: call ${UPLOAD_TOOL_NAME} with the build output directory path. ${B.home} ${B.live} ${B.routes} ${B.password}
+To publish: call ${UPLOAD_TOOL_NAME} with the path of the folder to publish. ${B.home} ${B.live} ${B.routes} ${B.password}
 
 Without SHIP_TOKEN, deployments are public and expire in ${PUBLIC_EXPIRY}. ${B.claim}
 
@@ -108,7 +108,7 @@ export function createServer(ship: Ship, options: ServerOptions): McpServer {
     UPLOAD_TOOL_NAME,
     titled({
       title: UPLOAD_TOOL_TITLE,
-      description: `Deploy a static site instantly: ${D.free}. Returns the live URL, file count, and size. Without SHIP_TOKEN, the response also includes a one-time claim URL, and the site expires in ${PUBLIC_EXPIRY} unless claimed. ${D.password}`,
+      description: `Upload your HTML and get a link to share: ${D.free}. Returns the link, file count, and size. Without SHIP_TOKEN, the response also includes a one-time claim link, and the link expires in ${PUBLIC_EXPIRY} unless claimed. ${D.password}`,
       annotations: annotate(TOOLS[UPLOAD_TOOL_NAME]),
       outputSchema: DeploymentCreateResponseSchema,
       inputSchema: {
@@ -123,7 +123,7 @@ export function createServer(ship: Ship, options: ServerOptions): McpServer {
             `Pass an absolute path, like ${JSON.stringify(absolute.example)}.`,
           )
           .describe(
-            `Absolute path to the build output directory to deploy (e.g. ${JSON.stringify(absolute.example)})`,
+            `Absolute path to the folder to publish (e.g. ${JSON.stringify(absolute.example)})`,
           ),
         labels: z.array(z.string()).optional().describe(PARAM_DESCRIPTIONS.labels),
         password: z.string().optional().describe(PARAM_DESCRIPTIONS.password),

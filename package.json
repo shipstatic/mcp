@@ -1,7 +1,7 @@
 {
   "name": "@shipstatic/mcp",
-  "version": "2.11.0",
-  "description": "Deploy static websites, landing pages, and prototypes instantly. Free, no account needed. Start with the hosted endpoint at mcp.shipstatic.com, or run the same fifteen tools on your own machine with this package.",
+  "version": "2.12.0-beta.0",
+  "description": "Upload your HTML and get a link to share. Free, no account needed. Start with the hosted endpoint at mcp.shipstatic.com, or run the same fifteen tools on your own machine with this package.",
   "type": "module",
   "main": "./dist/index.js",
   "sideEffects": [
@@ -36,21 +36,26 @@
     "README.md"
   ],
   "keywords": [
+    "shipstatic",
+    "html",
+    "html-hosting",
+    "upload-html",
+    "share-html",
+    "hosting",
+    "website",
+    "deploy",
+    "static-site",
+    "static-hosting",
     "ai",
     "claude",
-    "deploy",
-    "hosting",
     "llm",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "ship",
-    "static-hosting",
-    "static-site",
     "typescript",
     "vibe-coding",
-    "web-hosting",
-    "website"
+    "web-hosting"
   ],
   "homepage": "https://shipstatic.com",
   "repository": {
@@ -67,8 +72,8 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "@shipstatic/ship": "3.12.1",
-    "@shipstatic/types": "3.20.0",
+    "@shipstatic/ship": "3.13.0-beta.1",
+    "@shipstatic/types": "3.21.0-beta.1",
     "zod": "^4.4.3"
   },
   "devDependencies": {

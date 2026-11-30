@@ -19,8 +19,7 @@ describe('serverCard', () => {
       $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
       name: 'com.shipstatic/mcp',
       title: 'ShipStatic',
-      description:
-        'Deploy static websites, landing pages, and prototypes instantly. Free, no account needed.',
+      description: 'Upload your HTML and get a link to share. Free, no account needed.',
       version: '9.8.7',
       websiteUrl: 'https://shipstatic.com',
       repository: {

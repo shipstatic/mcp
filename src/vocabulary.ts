@@ -62,8 +62,7 @@ export const SERVER_NAME = 'shipstatic';
 export const SERVER_INFO = {
   name: SERVER_NAME,
   title: 'ShipStatic',
-  description:
-    'Deploy static websites, landing pages, and prototypes instantly. Free, no account needed.',
+  description: 'Upload your HTML and get a link to share. Free, no account needed.',
   websiteUrl: 'https://shipstatic.com',
   icons: [
     { src: 'https://www.shipstatic.com/logo.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
@@ -84,7 +83,7 @@ export const UPLOAD_TOOL_NAME = 'deployments_upload';
  * only in fragments. The other fourteen titles are inline in `tools.ts`,
  * which both transports register.
  */
-export const UPLOAD_TOOL_TITLE = 'Deploy Static Site';
+export const UPLOAD_TOOL_TITLE = 'Upload HTML';
 
 /**
  * How long an anonymous deployment lives, in the words an agent reads:
@@ -160,14 +159,15 @@ export function titled<C extends { title: string; annotations?: object }>(config
  * own: how files arrive, and how a caller authenticates.
  */
 export const INSTRUCTION_BLOCKS = {
-  opening: 'ShipStatic deploys static websites instantly. Free, no account needed.',
+  opening:
+    'ShipStatic puts your HTML online and gives you a link to share. Free, no account needed.',
   /**
    * Publishing first: the no-account promise holds only if nothing stands
    * between a person and their first link.
    */
   accountLater:
-    'Deploy straight away, and bring up an account only when the user asks to see or manage their sites, or to use their own domain.',
-  live: 'The site is live immediately.',
+    'Publish straight away, and bring up an account only when the user asks to see or manage their sites, or to use their own domain.',
+  live: 'The link works right away.',
   /**
    * The platform refuses a deployment with no `index.html` at its root. The
    * refusal says so too; this sentence lets an agent shape the files right
@@ -184,7 +184,7 @@ export const INSTRUCTION_BLOCKS = {
    * first matching rewrite wins.
    */
   routes:
-    'Single-page apps are detected, and their routes are set up for you. If the app has its own routes (like `/dashboard`) and reloading one shows a 404, add a `ship.json` at the top with `{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}` and deploy again. If the site already has a `ship.json`, add that rewrite last in its `rewrites` instead.',
+    'Single-page apps are detected, and their routes are set up for you. If the app has its own routes (like `/dashboard`) and reloading one shows a 404, add a `ship.json` at the top with `{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}` and publish again. If the site already has a `ship.json`, add that rewrite last in its `rewrites` instead.',
   /**
    * Names the feature and keeps the agent from writing a password page of its
    * own, which anyone can read past in the page's source. The rule to tell

@@ -152,14 +152,12 @@ const PAGING_NOTE =
 const CATALOGUE: Record<string, ToolSurface> = {
   // ---------------------------------------------------------------- deployments
   deployments_upload: {
-    title: 'Deploy Static Site',
+    title: 'Upload HTML',
     description:
-      'Deploy a static site instantly: free, no account or API key required. Returns the live URL, file count, and size. Without SHIP_TOKEN, the response also includes a one-time claim URL, and the site expires in 3 days unless claimed. Pass `password` to make the site private.',
+      'Upload your HTML and get a link to share: free, no account or API key required. Returns the link, file count, and size. Without SHIP_TOKEN, the response also includes a one-time claim link, and the link expires in 3 days unless claimed. Pass `password` to make the site private.',
     annotations: ADD_PUBLIC,
     params: {
-      path: str(
-        'Absolute path to the build output directory to deploy (e.g. "/Users/me/project/dist")',
-      ),
+      path: str('Absolute path to the folder to publish (e.g. "/Users/me/project/dist")'),
       labels: strArray(
         `Labels for organizing deployments (e.g. ["env:production", "v1.2"]). Each is a word, or a key and a value split by one ":". Lowercase, ${LABEL_CONSTRAINTS.MIN_LENGTH} to ${LABEL_CONSTRAINTS.MAX_LENGTH} characters, allows . _ - inside a word. Up to ${LABEL_CONSTRAINTS.MAX_COUNT}.`,
         false,
@@ -479,8 +477,7 @@ describe('tool catalogue', () => {
     expect(harness.client.getServerVersion()).toEqual({
       name: 'shipstatic',
       title: 'ShipStatic',
-      description:
-        'Deploy static websites, landing pages, and prototypes instantly. Free, no account needed.',
+      description: 'Upload your HTML and get a link to share. Free, no account needed.',
       websiteUrl: 'https://shipstatic.com',
       icons: [
         { src: 'https://www.shipstatic.com/logo.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
@@ -511,7 +508,7 @@ describe('server instructions', () => {
   it('leads with the no-account promise', () => {
     expect(instructions).toContain('Free, no account needed.');
     expect(instructions).toContain(
-      'Deploy straight away, and bring up an account only when the user asks to see or manage their sites, or to use their own domain.',
+      'Publish straight away, and bring up an account only when the user asks to see or manage their sites, or to use their own domain.',
     );
   });
 
@@ -693,10 +690,10 @@ describe('tool doctrine', () => {
     });
   });
 
-  it('deployments_upload states the no-account promise and the claim URL, and instructs nobody', () => {
+  it('deployments_upload states the no-account promise and the claim link, and instructs nobody', () => {
     const { description } = CATALOGUE.deployments_upload;
     expect(description).toContain('no account or API key required');
-    expect(description).toContain('claim URL');
+    expect(description).toContain('claim link');
     expect(description).not.toMatch(INSTRUCTS);
   });
 });

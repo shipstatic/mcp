@@ -2,7 +2,7 @@
 
 **One URL. Your agent ships.**
 
-Deploy static websites, landing pages, and prototypes instantly. Free, no account needed.
+Upload your HTML and get a link to share. Free, no account needed.
 
 Ask your agent to put your site online, and get back a real link you can share in seconds.
 
@@ -62,7 +62,7 @@ Install [Ship](https://marketplace.visualstudio.com/items?itemName=shipstatic.sh
 
 > "Publish this with ShipStatic."
 
-Your agent publishes it, and you get back a link you can share right away, and a claim link. The site stays up for 3 days, and opening the claim link keeps it for good.
+Your agent publishes it, and you get back a link you can share right away, and a claim link. The link works for 3 days, and opening the claim link keeps it for good.
 
 Want the site private? Say "publish this with ShipStatic's built-in password protection". Visitors have to type the password before they see anything, and saying "built-in" keeps your agent from writing a password page of its own.
 
