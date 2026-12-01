@@ -12,11 +12,11 @@ importers:
         specifier: ^1.32.1
         version: 1.32.1(zod@4.4.3)
       '@shipstatic/ship':
-        specifier: 3.13.0
-        version: 3.13.0
+        specifier: 3.14.0-beta.0
+        version: 3.14.0-beta.0
       '@shipstatic/types':
-        specifier: 3.21.0
-        version: 3.21.0
+        specifier: 3.22.0-beta.0
+        version: 3.22.0-beta.0
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -617,13 +617,13 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@shipstatic/ship@3.13.0':
-    resolution: {integrity: sha512-8b7Xv/f65cHpZa31IEjFh9yqnuP/47eGfllys2iCigfA/UCHhiIF02FTFSjVWVgHcMzuxhxIex6lTlHYOQgxLw==}
+  '@shipstatic/ship@3.14.0-beta.0':
+    resolution: {integrity: sha512-f30Z0GmoscD776ab19amY38066vcyW0WH6BMRvUv9b87kxoqKVnBcMIevqIJ2FfmHTiBZVVjfHmwf7iFM7T8sg==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@shipstatic/types@3.21.0':
-    resolution: {integrity: sha512-IfZARKPy1hoQcekusXrIO584A5RQj1FLEK5efDc6qPzRPeaGgqLJGIiR4voK4IFK/TpNsqHVzY0454sbONQU5g==}
+  '@shipstatic/types@3.22.0-beta.0':
+    resolution: {integrity: sha512-aeJUjYwfkq78rASeNh0Rz5pqXwQru7V+H9WOfnQEKNTKrEZu7YyD12DrWHYm5JeTJBkCtpZsrVNYuPr+WgzP9w==}
     engines: {node: '>=20.19.0'}
 
   '@sindresorhus/is@4.6.0':
@@ -1840,13 +1840,13 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.65.0':
     optional: true
 
-  '@shipstatic/ship@3.13.0':
+  '@shipstatic/ship@3.14.0-beta.0':
     dependencies:
       junk: 4.0.1
       spark-md5: 3.0.2
       zod: 4.4.3
 
-  '@shipstatic/types@3.21.0':
+  '@shipstatic/types@3.22.0-beta.0':
     dependencies:
       zod: 4.4.3
 
