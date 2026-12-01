@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/mcp",
-  "version": "2.12.2-beta.0",
+  "version": "2.12.2",
   "description": "Upload your HTML and get a link to share. Free, no account needed. Start with the hosted endpoint at mcp.shipstatic.com, or run the same fifteen tools on your own machine with this package.",
   "type": "module",
   "main": "./dist/index.js",
@@ -72,8 +72,8 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "@shipstatic/ship": "3.14.0-beta.0",
-    "@shipstatic/types": "3.22.0-beta.0",
+    "@shipstatic/ship": "3.14.0",
+    "@shipstatic/types": "3.22.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
