@@ -545,6 +545,14 @@ describe('server instructions', () => {
     );
   });
 
+  it('names the published schema of a ship.json', () => {
+    // The schema lists every setting, so an agent writing more than the one
+    // rewrite reads them there. It sits outside the rewrite's own JSON.
+    expect(instructions).toContain(
+      'A `ship.json` can start with `"$schema": "https://docs.shipstatic.com/ship.schema.json"`, which lists every setting.',
+    );
+  });
+
   it('says every shared block', () => {
     // The blocks are the sentences both transports say. One this server left
     // out would be a sentence only the other says.

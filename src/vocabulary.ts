@@ -182,9 +182,11 @@ export const INSTRUCTION_BLOCKS = {
    * with the home page. A site with a `ship.json` of its own is one the
    * platform leaves alone, so the rewrite joins that file, last, because the
    * first matching rewrite wins.
+   * The last sentence names the published schema, so an agent
+   * writing a larger `ship.json` can read every setting.
    */
   routes:
-    'Single-page apps are detected, and their routes are set up for you. If the app has its own routes (like `/dashboard`) and reloading one shows a 404, add a `ship.json` at the top with `{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}` and publish again. If the site already has a `ship.json`, add that rewrite last in its `rewrites` instead.',
+    'Single-page apps are detected, and their routes are set up for you. If the app has its own routes (like `/dashboard`) and reloading one shows a 404, add a `ship.json` at the top with `{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}` and publish again. If the site already has a `ship.json`, add that rewrite last in its `rewrites` instead. A `ship.json` can start with `"$schema": "https://docs.shipstatic.com/ship.schema.json"`, which lists every setting.',
   /**
    * Names the feature and keeps the agent from writing a password page of its
    * own, which anyone can read past in the page's source. The rule to tell
