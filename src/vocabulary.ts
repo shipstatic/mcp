@@ -83,7 +83,7 @@ export const UPLOAD_TOOL_NAME = 'deployments_upload';
  * only in fragments. The other fourteen titles are inline in `tools.ts`,
  * which both transports register.
  */
-export const UPLOAD_TOOL_TITLE = 'Upload HTML';
+export const UPLOAD_TOOL_TITLE = 'Upload Deployment';
 
 /**
  * How long an anonymous deployment lives, in the words an agent reads:

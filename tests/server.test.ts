@@ -152,7 +152,7 @@ const PAGING_NOTE =
 const CATALOGUE: Record<string, ToolSurface> = {
   // ---------------------------------------------------------------- deployments
   deployments_upload: {
-    title: 'Upload HTML',
+    title: 'Upload Deployment',
     description:
       'Upload your HTML and get a link to share: free, no account or API key required. Returns the link, file count, and size. Without SHIP_TOKEN, the response also includes a one-time claim link, and the link expires in 3 days unless claimed. Pass `password` to make the site private.',
     annotations: ADD_PUBLIC,
