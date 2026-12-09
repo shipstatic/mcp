@@ -54,7 +54,7 @@ const PUBLIC_API = [
   'SERVER_INFO',
   // The description's two sentences apart: the hosted door that requires
   // sign-in says the anchor without the no-account promise.
-  'ANCHOR',
+  'ROOT_SENTENCE',
   'NO_ACCOUNT',
   'UPLOAD_TOOL_NAME',
   'UPLOAD_TOOL_TITLE',

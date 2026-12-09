@@ -40,15 +40,25 @@ import { formatDuration, PUBLIC_DEPLOYMENT_TTL_SECONDS } from '@shipstatic/types
  */
 export const SERVER_NAME = 'shipstatic';
 
+/** The product's root sentence (`CANON.md` §2), the first sentence of every description. */
+export const ROOT_SENTENCE = 'Upload your HTML and get a link to share.';
+
+/**
+ * The no-account promise. Said only where a caller can publish with no
+ * account: a hosted address that requires sign-in leaves it out of everything
+ * a client reads there, which is why it is a sentence of its own.
+ */
+export const NO_ACCOUNT = 'Free, no account needed.';
+
 /**
  * Who the server is, as every transport reports it in `serverInfo`: what a
  * client shows a person when they connect. Everything but the version, which
  * each transport reads from its own manifest.
  *
  * - **`title`** is the product's name as people read it.
- * - **`description`** is the product's root sentence, the same on every
- *   transport and every hosted door: it states the product's promise, never
- *   how one door is entered.
+ * - **`description`** is the root sentence and the no-account promise, the
+ *   same on every transport. A hosted address that requires sign-in says
+ *   {@link ROOT_SENTENCE} alone.
  * - **`websiteUrl`** and the **icons** name the product, so they are
  *   production values in every environment.
  * - **The icons** are the brand mark on our own domain: `logo.svg` at `any`
@@ -59,20 +69,10 @@ export const SERVER_NAME = 'shipstatic';
  * website and icons, and `package.json`'s description opens with the same
  * sentence. The docs contract holds both to this object.
  */
-/** The product's anchor line (`CANON.md` §4), the first sentence of every description. */
-export const ANCHOR = 'Upload your HTML and get a link to share.';
-
-/**
- * The no-account promise. Said only where a caller can publish with no
- * account: a hosted door that requires sign-in leaves it out of everything a
- * client reads there, which is why it is a sentence of its own.
- */
-export const NO_ACCOUNT = 'Free, no account needed.';
-
 export const SERVER_INFO = {
   name: SERVER_NAME,
   title: 'ShipStatic',
-  description: `${ANCHOR} ${NO_ACCOUNT}`,
+  description: `${ROOT_SENTENCE} ${NO_ACCOUNT}`,
   websiteUrl: 'https://shipstatic.com',
   icons: [
     { src: 'https://www.shipstatic.com/logo.svg', mimeType: 'image/svg+xml', sizes: ['any'] },

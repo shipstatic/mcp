@@ -6,13 +6,13 @@ import {
 import { formatDuration, PUBLIC_DEPLOYMENT_TTL_SECONDS } from '@shipstatic/types';
 import { describe, expect, it } from 'vitest';
 import {
-  ANCHOR,
   annotate,
   DESCRIPTION_BLOCKS,
   INSTRUCTION_BLOCKS,
   NO_ACCOUNT,
   PARAM_DESCRIPTIONS,
   PUBLIC_EXPIRY,
+  ROOT_SENTENCE,
   SERVER_INFO,
 } from '../src/vocabulary.js';
 
@@ -189,7 +189,7 @@ describe('the description, sentence by sentence', () => {
   it('is the anchor, then the no-account promise', () => {
     // Literals on purpose: a door that requires sign-in says the first
     // without the second, so each must be exactly one sentence.
-    expect(ANCHOR).toBe('Upload your HTML and get a link to share.');
+    expect(ROOT_SENTENCE).toBe('Upload your HTML and get a link to share.');
     expect(NO_ACCOUNT).toBe('Free, no account needed.');
     expect(SERVER_INFO.description).toBe(
       'Upload your HTML and get a link to share. Free, no account needed.',

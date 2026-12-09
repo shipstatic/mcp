@@ -436,10 +436,10 @@ describes a remote server.
   field added to one is added to both, in one place.
 - **What a person reads is `SERVER_INFO`'s**, so a card, a registry listing
   and a connected client describe one product. The specification asks that a
-  card not contradict what the server says once connected.
-  The one exception is an address that requires sign-in: the hosted server
-  passes `ANCHOR` alone as the description there, without `NO_ACCOUNT`, and
-  says the same at connect.
+  card not contradict what the server says once connected, which is why
+  `description` is an argument: at an address that requires sign-in the
+  hosted server says `ROOT_SENTENCE` alone, without `NO_ACCOUNT`, at connect and in
+  that address's card.
 - **The card's `name` is the registry's reverse-DNS name**, which the schema
   requires. `serverInfo.name` stays `shipstatic`: a host ties the deploy card
   to its connector by that name.
