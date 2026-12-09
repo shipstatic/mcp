@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/mcp",
-  "version": "2.12.3",
+  "version": "2.13.0-beta.0",
   "description": "Upload your HTML and get a link to share. Free, no account needed. Start with the hosted endpoint at mcp.shipstatic.com, or run the same fifteen tools on your own machine with this package.",
   "type": "module",
   "main": "./dist/index.js",
