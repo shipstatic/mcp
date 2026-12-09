@@ -59,10 +59,20 @@ export const SERVER_NAME = 'shipstatic';
  * website and icons, and `package.json`'s description opens with the same
  * sentence. The docs contract holds both to this object.
  */
+/** The product's anchor line (`CANON.md` §4), the first sentence of every description. */
+export const ANCHOR = 'Upload your HTML and get a link to share.';
+
+/**
+ * The no-account promise. Said only where a caller can publish with no
+ * account: a hosted door that requires sign-in leaves it out of everything a
+ * client reads there, which is why it is a sentence of its own.
+ */
+export const NO_ACCOUNT = 'Free, no account needed.';
+
 export const SERVER_INFO = {
   name: SERVER_NAME,
   title: 'ShipStatic',
-  description: 'Upload your HTML and get a link to share. Free, no account needed.',
+  description: `${ANCHOR} ${NO_ACCOUNT}`,
   websiteUrl: 'https://shipstatic.com',
   icons: [
     { src: 'https://www.shipstatic.com/logo.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
@@ -158,9 +168,12 @@ export function titled<C extends { title: string; annotations?: object }>(config
  * composes its own from these blocks and adds the two things that are its
  * own: how files arrive, and how a caller authenticates.
  */
+const INTRO = 'ShipStatic puts your HTML online and gives you a link to share.';
+
 export const INSTRUCTION_BLOCKS = {
-  opening:
-    'ShipStatic puts your HTML online and gives you a link to share. Free, no account needed.',
+  /** What ShipStatic does, with no promise about accounts. */
+  intro: INTRO,
+  opening: `${INTRO} ${NO_ACCOUNT}`,
   /**
    * Publishing first: the no-account promise holds only if nothing stands
    * between a person and their first link.

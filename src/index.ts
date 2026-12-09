@@ -9,7 +9,9 @@
  * **The surface is exactly what a second consumer needs.** Each name answers
  * a question a consumer would otherwise answer for itself, with a copy:
  *
- * - `SERVER_NAME`, `SERVER_INFO`: who the server says it is.
+ * - `SERVER_NAME`, `SERVER_INFO`: who the server says it is; `ANCHOR` and
+ *   `NO_ACCOUNT`, the two sentences of its description, so a door that
+ *   requires sign-in can say the first without the second.
  * - `UPLOAD_TOOL_NAME`, `UPLOAD_TOOL_TITLE`: the one tool each transport
  *   authors, under one name and one title.
  * - `TOOLS`, `annotate`, `titled`, `ACCOUNT_TOOL_NAMES`,
@@ -54,9 +56,11 @@ export {
   type ToolName,
 } from './tools.js';
 export {
+  ANCHOR,
   annotate,
   DESCRIPTION_BLOCKS,
   INSTRUCTION_BLOCKS,
+  NO_ACCOUNT,
   PARAM_DESCRIPTIONS,
   PUBLIC_EXPIRY,
   SERVER_INFO,

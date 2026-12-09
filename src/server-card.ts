@@ -51,18 +51,24 @@ export interface ServerCardOptions {
   version: string;
   /** The Streamable-HTTP address the server answers at. */
   url: string;
+  /** What the server says it does there; `SERVER_INFO`'s unless that address requires sign-in. */
+  description?: string;
 }
 
 /**
  * The card for a server answering at `url`. It names no tools: a client
  * lists those once connected.
  */
-export function serverCard({ version, url }: ServerCardOptions) {
+export function serverCard({
+  version,
+  url,
+  description = SERVER_INFO.description,
+}: ServerCardOptions) {
   return {
     $schema: SERVER_CARD_SCHEMA,
     name: REGISTRY_NAME,
     title: SERVER_INFO.title,
-    description: SERVER_INFO.description,
+    description,
     version,
     websiteUrl: SERVER_INFO.websiteUrl,
     repository: REPOSITORY,

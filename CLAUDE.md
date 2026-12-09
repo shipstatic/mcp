@@ -427,7 +427,7 @@ answering differently than those types promise.
 Server Card (SEP-2127) is a JSON document naming a remote server and where it
 answers; a client finds it at `<server URL>/server-card`, or through an AI
 Catalog at a domain's `/.well-known/ai-catalog.json`. `serverCard({ version,
-url })` builds the card and `aiCatalog(cardUrl)` the catalog that points at
+url, description })` builds the card and `aiCatalog(cardUrl)` the catalog that points at
 it. The hosted server serves both; this package serves neither, since a card
 describes a remote server.
 
@@ -437,6 +437,9 @@ describes a remote server.
 - **What a person reads is `SERVER_INFO`'s**, so a card, a registry listing
   and a connected client describe one product. The specification asks that a
   card not contradict what the server says once connected.
+  The one exception is an address that requires sign-in: the hosted server
+  passes `ANCHOR` alone as the description there, without `NO_ACCOUNT`, and
+  says the same at connect.
 - **The card's `name` is the registry's reverse-DNS name**, which the schema
   requires. `serverInfo.name` stays `shipstatic`: a host ties the deploy card
   to its connector by that name.

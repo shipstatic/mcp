@@ -56,6 +56,18 @@ describe('serverCard', () => {
     expect(CARD.title.length).toBeLessThanOrEqual(100);
   });
 
+  it('says what the server does at that address when it is told', () => {
+    // A door that requires sign-in describes itself without the no-account
+    // promise; everything else on the card is the same server.
+    const card = serverCard({
+      version: '9.8.7',
+      url: 'https://mcp.example.com/cpl',
+      description: 'Upload your HTML and get a link to share.',
+    });
+    expect(card.description).toBe('Upload your HTML and get a link to share.');
+    expect({ ...card, description: CARD.description, remotes: CARD.remotes }).toEqual(CARD);
+  });
+
   it('names no tool: a client lists those once connected', () => {
     expect(JSON.stringify(CARD)).not.toMatch(/deployments_|domains_|whoami/);
   });

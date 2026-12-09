@@ -52,6 +52,10 @@ const PUBLIC_API = [
   // what a client shows a person at connect, reported identically by both
   // transports, and the facts the registry entry states too.
   'SERVER_INFO',
+  // The description's two sentences apart: the hosted door that requires
+  // sign-in says the anchor without the no-account promise.
+  'ANCHOR',
+  'NO_ACCOUNT',
   'UPLOAD_TOOL_NAME',
   'UPLOAD_TOOL_TITLE',
   // The fourteen account-tied tools, identical on every transport. Exported

@@ -6,11 +6,14 @@ import {
 import { formatDuration, PUBLIC_DEPLOYMENT_TTL_SECONDS } from '@shipstatic/types';
 import { describe, expect, it } from 'vitest';
 import {
+  ANCHOR,
   annotate,
   DESCRIPTION_BLOCKS,
   INSTRUCTION_BLOCKS,
+  NO_ACCOUNT,
   PARAM_DESCRIPTIONS,
   PUBLIC_EXPIRY,
+  SERVER_INFO,
 } from '../src/vocabulary.js';
 
 /**
@@ -179,5 +182,26 @@ describe('annotate', () => {
     const required = annotate({ auth: 'required', mutation: 'none', reach: 'account' });
     const optional = annotate({ auth: 'optional', mutation: 'none', reach: 'account' });
     expect(required).toEqual(optional);
+  });
+});
+
+describe('the description, sentence by sentence', () => {
+  it('is the anchor, then the no-account promise', () => {
+    // Literals on purpose: a door that requires sign-in says the first
+    // without the second, so each must be exactly one sentence.
+    expect(ANCHOR).toBe('Upload your HTML and get a link to share.');
+    expect(NO_ACCOUNT).toBe('Free, no account needed.');
+    expect(SERVER_INFO.description).toBe(
+      'Upload your HTML and get a link to share. Free, no account needed.',
+    );
+  });
+
+  it('opens the instructions the same way: what ShipStatic does, then the promise', () => {
+    expect(INSTRUCTION_BLOCKS.intro).toBe(
+      'ShipStatic puts your HTML online and gives you a link to share.',
+    );
+    expect(INSTRUCTION_BLOCKS.opening).toBe(
+      'ShipStatic puts your HTML online and gives you a link to share. Free, no account needed.',
+    );
   });
 });
