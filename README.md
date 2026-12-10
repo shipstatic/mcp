@@ -16,11 +16,11 @@ https://mcp.shipstatic.com
 
 ### ChatGPT
 
-Add the [ShipStatic plugin](https://chatgpt.com/plugins/plugin_asdk_app_6a06f62b2f50819181136d58192063d1) from its page in ChatGPT. There is nothing to paste.
+Add the [ShipStatic plugin](https://chatgpt.com/plugins/shipstatic) from its page in ChatGPT. There is nothing to paste.
 
-### Claude Desktop and claude.ai
+### Claude
 
-**Settings → Connectors → Add custom connector**, paste `https://mcp.shipstatic.com`, save.
+Add the [ShipStatic plugin](https://claude.ai/plugins/id/5f61d1e1-dc71-4102-b9cc-1466e9cf2480%40anthropic-plugin-directory) from its page in Claude. There is nothing to paste, and Claude asks you to sign in to ShipStatic.
 
 ### Claude Code
 
