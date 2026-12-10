@@ -96,8 +96,9 @@ export const UPLOAD_TOOL_NAME = 'deployments_upload';
 export const UPLOAD_TOOL_TITLE = 'Upload Deployment';
 
 /**
- * How long an anonymous deployment lives, in the words an agent reads:
- * derived from the number the API stamps, and spelled by `formatDuration`,
+ * How long an anonymous deployment is promised, in the words an agent reads:
+ * derived from the lifetime the platform's lease counts from, and spelled by
+ * `formatDuration`,
  * the platform's one way of saying a span of time. A phrase, because every
  * consumer is prose and the value has to carry its own unit. `formatDuration`
  * rounds a lifetime that is not a whole number of its unit (84 hours reads
