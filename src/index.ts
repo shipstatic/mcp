@@ -53,6 +53,7 @@ export {
   type AccountToolName,
   registerAccountTools,
   TOOLS,
+  TOOLS_CAPABILITY,
   type ToolName,
 } from './tools.js';
 export {

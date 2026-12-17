@@ -6,7 +6,7 @@ Claude Code instructions for the **ShipStatic MCP Server**.
 
 **The version says which platform it speaks to: the 3.x MCP speaks to the 3.x platform.** The package is a library as well as an executable, so its exports are part of what the number promises: **an added export is a minor** (2.9.5 added `forbiddenHint` in a patch, the one slip), a removed or renamed one is a major, and a reworded string an agent reads is a patch. A major is a true major for consumers: a renamed tool, a credential variable no longer read, or a changed meaning in a field an agent branches on (a described `z.string()` refuses nothing at the schema boundary, so a changed word breaks workflows silently). Each major's breaks are listed here:
 
-- **3.0.0: the MCP SDK is v2** (`@modelcontextprotocol/server`). `createServer` returns, and `registerAccountTools` takes, v2's `McpServer`, so a consumer that composes them moves to the v2 SDK in the same step. An unknown tool is answered with a JSON-RPC protocol error (`-32602`), as the specification has it, instead of an `isError` result. Every `inputSchema` and `outputSchema` declares JSON Schema 2020-12, the specification's default dialect, in place of draft-07; what each accepts and returns is unchanged. Added, not broken: stdio serves the 2026-07-28 revision beside the 2025 ones, through the SDK's `serveStdio`, where the connection's first message picks the revision.
+- **3.0.0: the MCP SDK is v2** (`@modelcontextprotocol/server`). `createServer` returns, and `registerAccountTools` takes, v2's `McpServer`, so a consumer that composes them moves to the v2 SDK in the same step. An unknown tool is answered with a JSON-RPC protocol error (`-32602`), as the specification has it, instead of an `isError` result. Every `inputSchema` and `outputSchema` declares JSON Schema 2020-12, the specification's default dialect, in place of draft-07; what each accepts and returns is unchanged. Added, not broken: stdio serves the 2026-07-28 revision beside the 2025 ones, through the SDK's `serveStdio`, where the connection's first message picks the revision. The catalogue is declared static (`tools.listChanged: false`, `TOOLS_CAPABILITY`, which both transports build their server with), where 2.x let the SDK say `true` for a list that never changed.
 - **2.0.0: `Domain.status` means the domain's standing** (`live`, `unlinked`, `unverified`, `paused`), not the DNS enum (`pending`, `partial`, `success`); the DNS fact is the `verification` field beside it. A workflow branching on `"success"` stops matching, silently, because `DomainStatusSchema` is a described `z.string()`.
 - **1.0.0: `SHIP_API_KEY` is no longer read**, and the delete tools were renamed (`deployments_remove` → `deployments_delete`, `domains_remove` → `domains_delete`).
 
@@ -58,7 +58,8 @@ schemas, prose and 1:1 SDK calls. They live in `tools.ts`, and the hosted
 transport registers them with one call.
 
 **The catalogue is static; identity decides what SUCCEEDS.** All fifteen are
-registered whether or not a credential is present. An anonymous caller sees
+registered whether or not a credential is present, and each transport says so
+at connect with `TOOLS_CAPABILITY` (`listChanged: false`). An anonymous caller sees
 them and gets a typed authentication error naming how to authenticate *on this
 transport*, which is `createCall`'s one per-transport argument. A tool list that
 changes shape under the caller is a second, dynamic contract, and MCP clients

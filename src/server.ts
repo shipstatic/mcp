@@ -11,7 +11,7 @@ import { DeploymentVia, type DeploymentViaType, MY_API_KEY_URL } from '@shipstat
 import { DeploymentCreateResponseSchema } from '@shipstatic/types/schemas';
 import { z } from 'zod';
 import { createCall, type ErrorHints, forbiddenHint } from './call.js';
-import { registerAccountTools, TOOLS } from './tools.js';
+import { registerAccountTools, TOOLS, TOOLS_CAPABILITY } from './tools.js';
 import {
   annotate,
   DESCRIPTION_BLOCKS,
@@ -102,7 +102,10 @@ export function createServer(ship: Ship, options: ServerOptions): McpServer {
   const { version, via = DeploymentVia.MCP, platform } = options;
   const absolute = platform === 'win32' ? ABSOLUTE_PATH.windows : ABSOLUTE_PATH.posix;
 
-  const server = new McpServer({ ...SERVER_INFO, version }, { instructions: INSTRUCTIONS });
+  const server = new McpServer(
+    { ...SERVER_INFO, version },
+    { instructions: INSTRUCTIONS, capabilities: { tools: TOOLS_CAPABILITY } },
+  );
 
   server.registerTool(
     UPLOAD_TOOL_NAME,

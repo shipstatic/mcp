@@ -63,6 +63,9 @@ const PUBLIC_API = [
   // would start the drift.
   'registerAccountTools',
   'ACCOUNT_TOOL_NAMES',
+  // The catalogue is static on every transport: one declaration, so neither
+  // server can say its list changes.
+  'TOOLS_CAPABILITY',
   // The result envelope, so both transports answer in one shape. A consumer
   // configures its own hints; `call` (stdio's instance) stays internal.
   'createCall',

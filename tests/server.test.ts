@@ -505,6 +505,10 @@ describe('server instructions', () => {
   // rather than one byte-comparison: the wording may improve, the promise may
   // not silently disappear.
 
+  it('declares the catalogue static: no list ever changes', () => {
+    expect(harness.client.getServerCapabilities()?.tools).toEqual({ listChanged: false });
+  });
+
   it('leads with the no-account promise', () => {
     expect(instructions).toContain('Free, no account needed.');
     expect(instructions).toContain(

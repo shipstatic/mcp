@@ -104,6 +104,15 @@ export const ACCOUNT_TOOL_NAMES = (Object.keys(TOOLS) as ToolName[]).filter(
 );
 
 /**
+ * The catalogue is static: every tool is registered whatever the caller, so
+ * no list ever changes and no client need listen for one (CLAUDE.md, "One
+ * product, two transports"). Each transport declares it when it builds its
+ * server; the SDK writes `listChanged: true` for a capability nobody
+ * declared.
+ */
+export const TOOLS_CAPABILITY = { listChanged: false } as const;
+
+/**
  * What `whoami` answers: exactly the keys its description names. The schema
  * is the projection: parsing the wire's `Account` through this pick drops
  * the rest (billing state, the picture, timestamps), which an agent does not
