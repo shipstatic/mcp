@@ -165,12 +165,10 @@ describe('ShipError mapping', () => {
   it.each(Object.values(ErrorType))(
     'carries the wire’s own %s payload under its _meta key, on every arm',
     async (type) => {
-      // The typed contract used to terminate at this boundary: an agent got
-      // prose and `isError`, so `status`, the `ErrorType` and every `details`
-      // payload but the Validation arm's were dropped. The platform's law is
-      // that clients branch on type and status and never on message strings —
-      // and the agent, the consumer best equipped to obey it, was the only one
-      // that could not.
+      // The typed contract reaches the agent: `status`, the `ErrorType` and
+      // every `details` payload, not only prose and `isError`. The platform's
+      // law is that clients branch on type and status and never on message
+      // strings, and the agent is the consumer best equipped to obey it.
       //
       // Swept over the whole type domain for the same reason the hints are:
       // `toErrorResult` has one ShipError branch, so a single arm would cover

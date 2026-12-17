@@ -557,10 +557,8 @@ describe('the anonymous claim story', () => {
   });
 
   it('a ttl deploy expires WITHOUT being claimable — the third state, which no surface may conflate', async () => {
-    // Until `ttl`, `expires` and `claim` arrived together and left together, so
-    // "expiring" and "claimable" were the same fact wearing two names. They are
-    // now independent: this deployment is owned, so nothing can claim it, and
-    // it still has a deadline. An agent that reads the pair as one tells the
+    // "Expiring" and "claimable" are independent facts: this deployment is
+    // owned, so nothing can claim it, and it still has a deadline. An agent that reads the pair as one tells the
     // user to visit a claim URL that does not exist — or, worse, says a site
     // is permanent because no claim URL came back.
     const ephemeral = makeDeploymentCreateResponse({

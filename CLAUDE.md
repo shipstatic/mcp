@@ -39,7 +39,7 @@ Keep the public surface coherent: one ShipStatic MCP, two doors in.
 src/
 ├── bin.ts        # THE EXECUTABLE (dist/bin.js): env read, Ship construction, the SDK's serveStdio (both protocol revisions)
 ├── index.ts      # The LIBRARY entry: curated exports, no side effects
-├── server.ts     # createServer(ship, {version, via}): stdio's own upload tool, INSTRUCTIONS, hints and `call`
+├── server.ts     # createServer(ship, { version, via, platform }): stdio's own upload tool, INSTRUCTIONS, hints and `call`
 ├── tools.ts      # TOOLS (the registry: one row per tool) + registerAccountTools(), the 14 identical on EVERY transport
 ├── call.ts       # createCall(): the result envelope + error mapping every transport shares, parameterised by hints
 ├── vocabulary.ts # What BOTH transports say: annotate() + shared param descriptions
@@ -249,9 +249,9 @@ server.registerTool('deployments_get', titled({
   description: 'Get deployment details including URL, status, file count, size, labels, and password protection state.',
   annotations: annotate(TOOLS.deployments_get),
   outputSchema: DeploymentSchema,
-  inputSchema: {
+  inputSchema: z.object({
     deployment: z.string().describe('Deployment hostname (e.g. "happy-cat-abc1234.shipstatic.com"). Returned by deployments_upload or deployments_list.'),
-  },
+  }),
 }), ({ deployment }) => call(() => ship.deployments.get(deployment)));
 ```
 
@@ -269,11 +269,12 @@ ShipError arm, under the result's `_meta["com.shipstatic/error"]`
   for the end user at the throw site, so a client that reads only prose still
   works. Structure rides BESIDE it, never instead.
 - **The structure never rides `structuredContent`.** That field belongs to the
-  tool's `outputSchema`, which describes a success, and the TypeScript SDK's
-  CLIENT validates it even on an `isError` result
-  (modelcontextprotocol/typescript-sdk#1943): a host would throw "Structured
-  content does not match the tool's output schema" in place of the refusal.
-  Only the SDK's SERVER skips that check. `_meta` is validated by nobody.
+  tool's `outputSchema`, which describes a success, and the 1.x TypeScript
+  SDK's CLIENT validates it whenever it is present, an `isError` result
+  included (modelcontextprotocol/typescript-sdk#1943): a
+  host would throw "Structured content does not match the tool's output
+  schema" in place of the refusal. The v2 client checks it only on a
+  success. `_meta` is validated by nobody.
   `tests/server-calls.test.ts` lists the tools first and then expects the
   refusal's own sentence, the order a real host uses.
 
@@ -292,7 +293,7 @@ inventing one would tell an agent the failure came from the platform.
 
 ### Dependency Injection
 
-`bin.ts` owns the process: reads `SHIP_TOKEN` from the environment, constructs `new Ship({ token })`, passes it to `createServer(ship, { version })`. The factory never touches `process.env` or constructs its own dependencies. Tests pass a fake directly, and `tests/bin.test.ts` fences the split: `server.ts`, `call.ts`, `vocabulary.ts` and `index.ts` contain no `process.env` read at all.
+`bin.ts` owns the process: reads `SHIP_TOKEN` from the environment, constructs `new Ship({ token })`, passes it to `createServer(ship, { version, via, platform })`. The factory never touches `process.env` or constructs its own dependencies. Tests pass a fake directly, and `tests/bin.test.ts` fences the split: `server.ts`, `call.ts`, `vocabulary.ts` and `index.ts` contain no `process.env` read at all.
 
 The **version** is an argument for the same reason: the executable knows its own manifest, a library must not assume it has one, and reading it inside `server.ts` would put `node:module` in the import graph the hosted transport also loads.
 

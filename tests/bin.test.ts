@@ -108,20 +108,18 @@ vi.mock('../src/server.js', async (importOriginal) => {
 });
 
 /**
- * Re-executes `src/bin.ts` from scratch and waits for `main()` to settle,
- * then opens the connection, which is when the server is built.
+ * Re-executes `src/bin.ts` from scratch, which serves as it loads, then sends
+ * the connection's opening message, which picks the revision and builds the
+ * server. Returns the answer, or null when startup failed.
  */
-async function boot(): Promise<void> {
+async function boot(
+  opening: Record<string, unknown> = INITIALIZE,
+): Promise<Record<string, any> | null> {
   vi.resetModules();
   mocks.stdioConstructed.mockClear();
   mocks.peer = null;
   await import('../src/bin.js');
-  await vi.waitFor(() =>
-    expect(
-      mocks.stdioConstructed.mock.calls.length + (mocks.constructorError ? 1 : 0),
-    ).toBeGreaterThan(0),
-  );
-  if (mocks.peer) await ask(INITIALIZE);
+  return mocks.peer ? ask(opening) : null;
 }
 
 /** The options object handed to `new Ship(...)` on the most recent boot. */
@@ -307,7 +305,9 @@ describe('stdio startup', () => {
 
   it('serves a 2025 client: `initialize` agrees on the version it asked for', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    await boot();
+
+    const opened = await boot();
+    expect(opened?.result.protocolVersion).toBe('2025-06-18');
 
     const listed = await ask({ id: 2, method: 'tools/list' });
     expect(listed.result.tools).toHaveLength(15);
@@ -315,17 +315,13 @@ describe('stdio startup', () => {
 
   it('serves a 2026-07-28 client: discovery names the revision, and the tools follow', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.resetModules();
-    mocks.peer = null;
-    await import('../src/bin.js');
-    await vi.waitFor(() => expect(mocks.peer).not.toBeNull());
 
-    const discovered = await ask({
+    const discovered = await boot({
       id: 1,
       method: 'server/discover',
       params: { _meta: MODERN_META },
     });
-    expect(discovered.result.supportedVersions).toEqual(['2026-07-28']);
+    expect(discovered?.result.supportedVersions).toEqual(['2026-07-28']);
 
     const listed = await ask({ id: 2, method: 'tools/list', params: { _meta: MODERN_META } });
     expect(listed.result.tools).toHaveLength(15);
@@ -350,7 +346,6 @@ describe('stdio startup', () => {
     mocks.constructorError = new Error('boom');
 
     await boot();
-    await vi.waitFor(() => expect(exit).toHaveBeenCalled());
 
     expect(error).toHaveBeenCalledWith('Fatal error:', mocks.constructorError);
     expect(exit).toHaveBeenCalledWith(1);

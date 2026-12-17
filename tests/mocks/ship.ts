@@ -5,10 +5,10 @@
  * The ship SDK is therefore its only collaborator, and faking it is faking
  * everything below MCP.
  *
- * **Why a fake and not injected transport.** Ship 2.0 added a `fetch` option,
- * so driving a real `Ship` against a wire-truth handler — the way ship's own
- * suite works — is now possible. It is still the wrong choice HERE, and the
- * reason is worth recording because it will be asked again:
+ * **Why a fake and not an injected transport.** Ship takes a `fetch` option,
+ * so a real `Ship` could be driven against a wire-truth handler, the way
+ * ship's own suite works. It is the wrong choice HERE, and the reason is
+ * recorded because it will be asked again:
  *
  *   - It would make MCP keep a second hand-maintained twin of `cloudflare/api`.
  *     Ship already maintains one, checked against the real API and backed by

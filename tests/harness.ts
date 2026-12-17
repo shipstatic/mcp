@@ -31,9 +31,9 @@ import { createShipFake, type ShipFake } from './mocks/ship.js';
 
 /**
  * The version the harness reports, read from the manifest exactly as the
- * executable does. `createServer` takes it as an argument now (a library must
+ * executable does. `createServer` takes it as an argument (a library must
  * not assume it has a package.json), so the suite supplies what `bin.ts`
- * would — which keeps `server.test.ts`'s `serverInfo.version` assertion a
+ * would, which keeps `server.test.ts`'s `serverInfo.version` assertion a
  * statement about the published artifact rather than about a test constant.
  */
 export const { version: PACKAGE_VERSION } = createRequire(import.meta.url)('../package.json') as {

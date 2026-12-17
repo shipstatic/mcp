@@ -618,9 +618,9 @@ describe('server instructions', () => {
   });
 
   it('states that a domain serves nothing until a deployment is linked, so the flow cannot end one step short', () => {
-    // The backlog's worked case: an agent that followed the old sentence
-    // literally reserved and verified a domain, reported success, and left
-    // the user's site dark behind the reserved page.
+    // Without it, an agent following the flow literally reserves and
+    // verifies a domain, reports success, and leaves the user's site dark
+    // behind the reserved page.
     expect(instructions).toContain('A domain serves nothing until a deployment is linked');
   });
 });

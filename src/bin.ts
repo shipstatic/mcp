@@ -14,7 +14,7 @@ import { createServer } from './server.js';
 // argument, so nothing it exports needs `node:module`.
 const { version } = createRequire(import.meta.url)('../package.json') as { version: string };
 
-async function main() {
+function main(): void {
   // `SHIP_TOKEN` is optional: without it, deployments are public and expire.
   // One slot, any platform token. The value's prefix says what it is (`ship-`
   // API key, `deploy-` deploy token, `oauth-` access token, anything else an
@@ -30,7 +30,12 @@ async function main() {
   console.error('ShipStatic MCP Server running on stdio');
 }
 
-main().catch((error) => {
+// A startup failure (a malformed `SHIP_TOKEN`, which the SDK refuses at
+// construction) is reported on stderr, and the server never claims to be
+// running.
+try {
+  main();
+} catch (error) {
   console.error('Fatal error:', error);
   process.exit(1);
-});
+}

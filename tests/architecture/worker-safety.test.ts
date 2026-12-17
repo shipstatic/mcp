@@ -13,13 +13,11 @@ import { describe, expect, it } from 'vitest';
  * `createServer` takes its `version` as an ARGUMENT: reading a manifest here
  * would mean `node:module`, in a module the Worker also loads.
  *
- * Until now that invariant was proven only by a PRIVATE downstream repo's
- * build failing — late, elsewhere, and after a publish. The failure mode is
- * exactly a `pnpm test` away instead, and it is not hypothetical: the obvious
- * next admission to this package's public surface was a `startStdio` composing
- * the transport for its consumers, and `@modelcontextprotocol/server`'s
- * `stdio` entry imports `node:process`. That export would have built
- * green, published green, and broken the Worker.
+ * Without this fence the invariant is proven only by a downstream build
+ * failing: late, elsewhere, and after a publish. Here it is a `pnpm test`
+ * away, and the case is real: `@modelcontextprotocol/server`'s `stdio` entry
+ * imports `node:process`, so a library export composing stdio for its
+ * consumers would build green, publish green, and break the Worker.
  *
  * `bin.ts` is exempt BY CONSTRUCTION rather than by an exception list — it is
  * not reachable from `index.ts`. The second assertion below exists so that
