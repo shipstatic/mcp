@@ -5,7 +5,7 @@
  * (`SHIP_TOKEN`).
  */
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import type Ship from '@shipstatic/ship';
 import { DeploymentVia, type DeploymentViaType, MY_API_KEY_URL } from '@shipstatic/types';
 import { DeploymentCreateResponseSchema } from '@shipstatic/types/schemas';
@@ -111,7 +111,7 @@ export function createServer(ship: Ship, options: ServerOptions): McpServer {
       description: `Upload your HTML and get a link to share: ${D.free}. Returns the link, file count, and size. Without SHIP_TOKEN, the response also includes a one-time claim link, and the link expires in ${PUBLIC_EXPIRY} unless claimed. ${D.password}`,
       annotations: annotate(TOOLS[UPLOAD_TOOL_NAME]),
       outputSchema: DeploymentCreateResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         // The SDK resolves any other path against this process's working
         // directory, which the client chooses and nobody sees, and an
         // anonymous deploy is public: a bare `dist` would publish whichever
@@ -132,11 +132,11 @@ export function createServer(ship: Ship, options: ServerOptions): McpServer {
         // which the SDK runs before a byte is uploaded. A second validator
         // here could only disagree with it.
         ttl: z.number().optional().describe(PARAM_DESCRIPTIONS.ttl),
-      },
+      }),
     }),
     // The call's own signal goes with the upload, so a cancelled call stops
     // it and publishes nothing further.
-    ({ path, labels, password, idempotencyKey, ttl }, { signal }) =>
+    ({ path, labels, password, idempotencyKey, ttl }, { mcpReq: { signal } }) =>
       call(() =>
         ship.deployments.upload(path, { labels, password, idempotencyKey, ttl, via, signal }),
       ),

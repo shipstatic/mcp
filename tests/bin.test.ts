@@ -54,8 +54,8 @@ vi.mock('@shipstatic/ship', async (importOriginal) => {
   return { ...actual, default: MockShip, Ship: MockShip };
 });
 
-vi.mock('@modelcontextprotocol/sdk/server/stdio.js', async () => {
-  const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js');
+vi.mock('@modelcontextprotocol/server/stdio', async () => {
+  const { InMemoryTransport } = await import('@modelcontextprotocol/server');
   return {
     StdioServerTransport: class extends InMemoryTransport {
       constructor() {

@@ -7,7 +7,7 @@
  * with `createCall`, supplying the two hints that are its own.
  */
 
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { CallToolResult } from '@modelcontextprotocol/server';
 import { ErrorType, isShipError } from '@shipstatic/ship';
 
 /**

@@ -29,7 +29,7 @@
  * succeeded. `call` attaches the result as `structuredContent`.
  */
 
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type Ship from '@shipstatic/ship';
 import {
   AccountSchema,
@@ -127,7 +127,7 @@ export const ACCOUNT_SUMMARY = AccountSchema.pick({
  * No upper bound is stated: the API clamps `limit` and owns that number.
  * `min(1)` is not a cap, it rejects a value that could never mean anything.
  */
-const PAGINATION_INPUT = {
+const PAGINATION_INPUT = z.object({
   limit: z
     .number()
     .int()
@@ -140,7 +140,7 @@ const PAGINATION_INPUT = {
     .describe(
       "Opaque position from the previous response's `cursor` field; omit for the first page.",
     ),
-};
+});
 
 /** Appended to every list tool's description: the paging contract, stated once. */
 const PAGING_NOTE =
@@ -172,13 +172,13 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         'Get deployment details including URL, status, file count, size, labels, and password protection state.',
       annotations: annotate(TOOLS.deployments_get),
       outputSchema: DeploymentSchema,
-      inputSchema: {
+      inputSchema: z.object({
         deployment: z
           .string()
           .describe(
             `Deployment hostname (e.g. "${DEPLOYMENT_EXAMPLE}"). Returned by deployments_upload or deployments_list.`,
           ),
-      },
+      }),
     }),
     ({ deployment }) => call(() => ship.deployments.get(deployment)),
   );
@@ -190,7 +190,7 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
       description: 'Update deployment labels. Replaces all existing labels.',
       annotations: annotate(TOOLS.deployments_set),
       outputSchema: DeploymentSchema,
-      inputSchema: {
+      inputSchema: z.object({
         deployment: z
           .string()
           .describe(
@@ -199,7 +199,7 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         labels: z
           .array(z.string())
           .describe('Labels to set. Replaces all existing labels. Pass empty array to clear.'),
-      },
+      }),
     }),
     ({ deployment, labels }) => call(() => ship.deployments.set(deployment, { labels })),
   );
@@ -211,11 +211,11 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
       description: 'Permanently deletes a deployment and its files.',
       annotations: annotate(TOOLS.deployments_delete),
       outputSchema: DeploymentDeleteResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         deployment: z
           .string()
           .describe(`Deployment hostname to delete (e.g. "${DEPLOYMENT_EXAMPLE}")`),
-      },
+      }),
     }),
     ({ deployment }) => call(() => ship.deployments.delete(deployment)),
   );
@@ -230,7 +230,7 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         'Create or update a domain: a ShipStatic domain (e.g. "yourname.shipstatic.com"), live as soon as a deployment is linked, or a custom domain (e.g. "www.example.com"), which needs DNS records first. Can reserve a name (omit deployment), link it to a deployment, switch deployments, or update labels. For a custom domain, domains_records then returns the DNS records to configure.',
       annotations: annotate(TOOLS.domains_set),
       outputSchema: DomainSetResultSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe(
@@ -246,7 +246,7 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
           .array(z.string())
           .optional()
           .describe('Labels for organizing domains (e.g. ["production"]).'),
-      },
+      }),
     }),
     ({ domain, deployment, labels }) =>
       call(() => ship.domains.set(domain, { deployment, labels })),
@@ -272,11 +272,11 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         'Get domain details including URL, linked deployment, labels, and `status`: the one word saying what the domain needs from its owner (`unverified`, `unlinked`, `live`, `paused`).',
       annotations: annotate(TOOLS.domains_get),
       outputSchema: DomainSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe('Domain name (e.g. "www.example.com"). Use domains_list to find names.'),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.get(domain)),
   );
@@ -289,11 +289,11 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         "Returns the DNS records to configure at the domain's DNS provider. Call after domains_set. Custom domains only: a ShipStatic domain has no records to configure.",
       annotations: annotate(TOOLS.domains_records),
       outputSchema: DomainRecordsResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe('Domain name. Must be a domain previously created with domains_set.'),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.records(domain)),
   );
@@ -306,13 +306,13 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         'Returns the DNS provider recorded for the domain, if known (e.g. Cloudflare, Namecheap): where its DNS records are configured. Custom domains only, and only while the domain is unverified; once its DNS is right there is nothing left to locate.',
       annotations: annotate(TOOLS.domains_dns),
       outputSchema: DomainDnsResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe(
             'Domain name (e.g. "www.example.com"). Must be a domain previously created with domains_set.',
           ),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.dns(domain)),
   );
@@ -325,13 +325,13 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         "Returns a shareable DNS setup URL that needs no API key, for whoever manages the domain's DNS. Custom domains only, and only while the domain is unverified; a verified domain has no setup left to share.",
       annotations: annotate(TOOLS.domains_share),
       outputSchema: DomainShareResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe(
             'Domain name to generate a share link for. Must be a domain previously created with domains_set.',
           ),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.share(domain)),
   );
@@ -344,13 +344,13 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         'Check if a domain name is valid and available before creating it. Returns the normalized form and availability.',
       annotations: annotate(TOOLS.domains_validate),
       outputSchema: DomainValidateResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe(
             'Domain name to check (e.g. "yourname.shipstatic.com" or "www.example.com"). Call before domains_set to check availability.',
           ),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.validate(domain)),
   );
@@ -363,13 +363,13 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
         'Trigger DNS verification for a custom domain. Call after the user has configured DNS records from domains_records. Custom domains only, and refused once the domain is verified: read domains_get instead. Verification is asynchronous: read the domain again with domains_get to learn the verdict, since its `status` has not moved yet when this returns. A verified domain serves nothing until a deployment is linked with domains_set.',
       annotations: annotate(TOOLS.domains_verify),
       outputSchema: DomainVerifyResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z
           .string()
           .describe(
             'Domain name to verify DNS for. Must be a domain previously created with domains_set.',
           ),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.verify(domain)),
   );
@@ -381,9 +381,9 @@ export function registerAccountTools(server: McpServer, ship: Ship, call: CallFn
       description: 'Permanently deletes a domain.',
       annotations: annotate(TOOLS.domains_delete),
       outputSchema: DomainDeleteResponseSchema,
-      inputSchema: {
+      inputSchema: z.object({
         domain: z.string().describe('Domain name to delete (e.g. "www.example.com")'),
-      },
+      }),
     }),
     ({ domain }) => call(() => ship.domains.delete(domain)),
   );

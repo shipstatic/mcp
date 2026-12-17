@@ -25,7 +25,7 @@
  * stamps it, so there is no validator to agree with.
  */
 
-import type { Implementation } from '@modelcontextprotocol/sdk/types.js';
+import type { Implementation } from '@modelcontextprotocol/server';
 import {
   IDEMPOTENCY_KEY_CONSTRAINTS,
   LABEL_CONSTRAINTS,

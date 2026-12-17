@@ -16,8 +16,8 @@ import { describe, expect, it } from 'vitest';
  * build failing — late, elsewhere, and after a publish. The failure mode is
  * exactly a `pnpm test` away instead, and it is not hypothetical: the obvious
  * next admission to this package's public surface was a `startStdio` composing
- * the transport for its consumers, and `@modelcontextprotocol/sdk`'s
- * `server/stdio.js` imports `node:process`. That export would have built
+ * the transport for its consumers, and `@modelcontextprotocol/server`'s
+ * `stdio` entry imports `node:process`. That export would have built
  * green, published green, and broken the Worker.
  *
  * `bin.ts` is exempt BY CONSTRUCTION rather than by an exception list — it is
@@ -27,6 +27,9 @@ import { describe, expect, it } from 'vitest';
  */
 
 const SRC = fileURLToPath(new URL('../../src/', import.meta.url));
+
+/** The export conditions wrangler bundles a Worker with. */
+const WORKER_CONDITIONS = ['workerd', 'worker', 'browser'];
 
 /**
  * Every `node:` specifier reachable from an entry point.
@@ -41,6 +44,10 @@ async function builtinsReachableFrom(entry: string): Promise<string[]> {
     entryPoints: [resolve(SRC, entry)],
     bundle: true,
     platform: 'node',
+    // Resolved as wrangler bundles a Worker: the MCP SDK picks its runtime
+    // shims by these conditions, and under plain `node` it would resolve the
+    // shim the Worker never loads.
+    conditions: WORKER_CONDITIONS,
     format: 'esm',
     write: false,
     metafile: true,

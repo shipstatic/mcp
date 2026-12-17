@@ -5,7 +5,7 @@
  * library and stays inert.
  */
 import { createRequire } from 'node:module';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
 import Ship from '@shipstatic/ship';
 import { normalizeVia, SHIP_ENV, SHIP_VIA_ENV } from '@shipstatic/types';
 import { createServer } from './server.js';

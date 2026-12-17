@@ -605,7 +605,6 @@ describe('a cancelled upload', () => {
     const cancel = new AbortController();
     const call = harness.client.callTool(
       { name: 'deployments_upload', arguments: { path: ABS_PATH } },
-      undefined,
       { signal: cancel.signal },
     );
     await uploading;

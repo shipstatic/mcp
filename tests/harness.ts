@@ -22,9 +22,9 @@
  */
 
 import { createRequire } from 'node:module';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { Client } from '@modelcontextprotocol/client';
+import type { CallToolResult } from '@modelcontextprotocol/server';
+import { InMemoryTransport } from '@modelcontextprotocol/server';
 import type Ship from '@shipstatic/ship';
 import { createServer, type ServerOptions } from '../src/server.js';
 import { createShipFake, type ShipFake } from './mocks/ship.js';

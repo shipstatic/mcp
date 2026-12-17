@@ -829,14 +829,12 @@ describe('input validation', () => {
     expect(harness.ship.deployments.set).not.toHaveBeenCalled();
   });
 
-  it('reports an unknown tool rather than failing silently', async () => {
-    // The name must be one no tool can ever take. This read `deployments_delete`
-    // until the platform standardised its verb on `delete` — at which point the
-    // "obviously nonexistent" name became a real, registered tool and the test
-    // asserted a validation error instead of a lookup failure.
-    const result = await harness.client.callTool({ name: 'deployments_nonesuch', arguments: {} });
-
-    expect(result.isError).toBe(true);
-    expect(textOf(result)).toContain('Tool deployments_nonesuch not found');
+  it('reports an unknown tool as a protocol error rather than failing silently', async () => {
+    // The name must be one no tool can ever take. An unknown tool is a
+    // protocol error in the specification (2025-11-25, "Error Handling"), so
+    // the answer is JSON-RPC's invalid-params code, never a tool result.
+    await expect(
+      harness.client.callTool({ name: 'deployments_nonesuch', arguments: {} }),
+    ).rejects.toMatchObject({ code: -32602, message: 'Tool deployments_nonesuch not found' });
   });
 });
