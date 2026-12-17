@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type { InMemoryTransport } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiKey, deployToken } from './fixtures/builders';
 
@@ -25,10 +26,11 @@ import { apiKey, deployToken } from './fixtures/builders';
  * **Recorded module mocks.** `bin.ts` calls `main()` at module scope and
  * owns real stdio — it cannot be driven any other way, so two collaborators
  * are replaced: the `Ship` constructor (to observe what it receives) and
- * `StdioServerTransport` (which would otherwise bind this process's stdin and
- * write JSON-RPC frames into the test runner's stdout). The stdio stand-in is
- * the SDK's own `InMemoryTransport`, not a hand-rolled fake, so the server
- * still performs a real connect. A third module is SPIED, not replaced:
+ * the stdio itself. The SDK's real `serveStdio` runs, handed the server end
+ * of the SDK's own `InMemoryTransport` pair through its `transport` option
+ * (it would otherwise bind this process's stdin and write JSON-RPC frames
+ * into the test runner's stdout), and the test opens the connection from the
+ * other end the way a client does. A third module is SPIED, not replaced:
  * `createServer` is wrapped in a call-through `vi.fn` so the options the
  * boundary hands it are observable while the real factory still runs.
  */
@@ -36,6 +38,8 @@ import { apiKey, deployToken } from './fixtures/builders';
 const mocks = vi.hoisted(() => ({
   shipConstructed: vi.fn<(options: unknown) => void>(),
   stdioConstructed: vi.fn<() => void>(),
+  /** The client's end of the connection the executable serves. */
+  peer: null as InMemoryTransport | null,
   /** Set by a test to make construction fail, exercising the fatal path. */
   constructorError: null as Error | null,
 }));
@@ -54,17 +58,48 @@ vi.mock('@shipstatic/ship', async (importOriginal) => {
   return { ...actual, default: MockShip, Ship: MockShip };
 });
 
-vi.mock('@modelcontextprotocol/server/stdio', async () => {
+vi.mock('@modelcontextprotocol/server/stdio', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@modelcontextprotocol/server/stdio')>();
   const { InMemoryTransport } = await import('@modelcontextprotocol/server');
   return {
-    StdioServerTransport: class extends InMemoryTransport {
-      constructor() {
-        super();
-        mocks.stdioConstructed();
-      }
-    },
+    ...actual,
+    serveStdio: ((factory, options) => {
+      mocks.stdioConstructed();
+      const [peer, transport] = InMemoryTransport.createLinkedPair();
+      mocks.peer = peer;
+      return actual.serveStdio(factory, { ...options, transport });
+    }) satisfies typeof actual.serveStdio,
   };
 });
+
+/** Sends one request over the served connection and waits for its answer. */
+async function ask(message: Record<string, unknown>): Promise<Record<string, any>> {
+  const peer = mocks.peer as InMemoryTransport;
+  const answer = new Promise<Record<string, any>>((resolve) => {
+    peer.onmessage = (reply) => resolve(reply as Record<string, any>);
+  });
+  await peer.start();
+  await peer.send({ jsonrpc: '2.0', ...message } as never);
+  return answer;
+}
+
+/** A 2025-era opening: what most clients send first. */
+const INITIALIZE = {
+  id: 1,
+  method: 'initialize',
+  params: {
+    protocolVersion: '2025-06-18',
+    capabilities: {},
+    clientInfo: { name: 't', version: '0' },
+  },
+};
+
+/** The 2026-07-28 envelope every request of that revision carries. */
+const MODERN_META = {
+  'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+  'io.modelcontextprotocol/clientInfo': { name: 't', version: '0' },
+  'io.modelcontextprotocol/clientCapabilities': {},
+};
 
 vi.mock('../src/server.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/server.js')>();
@@ -72,15 +107,21 @@ vi.mock('../src/server.js', async (importOriginal) => {
   return { ...actual, createServer: vi.fn(actual.createServer) };
 });
 
-/** Re-executes `src/bin.ts` from scratch and waits for `main()` to settle. */
+/**
+ * Re-executes `src/bin.ts` from scratch and waits for `main()` to settle,
+ * then opens the connection, which is when the server is built.
+ */
 async function boot(): Promise<void> {
   vi.resetModules();
+  mocks.stdioConstructed.mockClear();
+  mocks.peer = null;
   await import('../src/bin.js');
   await vi.waitFor(() =>
     expect(
       mocks.stdioConstructed.mock.calls.length + (mocks.constructorError ? 1 : 0),
     ).toBeGreaterThan(0),
   );
+  if (mocks.peer) await ask(INITIALIZE);
 }
 
 /** The options object handed to `new Ship(...)` on the most recent boot. */
@@ -256,12 +297,38 @@ describe('stdio startup', () => {
     mocks.constructorError = null;
   });
 
-  it('connects the server over a stdio transport', async () => {
+  it('serves stdio through the SDK’s own entry, once', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
     await boot();
 
     expect(mocks.stdioConstructed).toHaveBeenCalledTimes(1);
+  });
+
+  it('serves a 2025 client: `initialize` agrees on the version it asked for', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await boot();
+
+    const listed = await ask({ id: 2, method: 'tools/list' });
+    expect(listed.result.tools).toHaveLength(15);
+  });
+
+  it('serves a 2026-07-28 client: discovery names the revision, and the tools follow', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.resetModules();
+    mocks.peer = null;
+    await import('../src/bin.js');
+    await vi.waitFor(() => expect(mocks.peer).not.toBeNull());
+
+    const discovered = await ask({
+      id: 1,
+      method: 'server/discover',
+      params: { _meta: MODERN_META },
+    });
+    expect(discovered.result.supportedVersions).toEqual(['2026-07-28']);
+
+    const listed = await ask({ id: 2, method: 'tools/list', params: { _meta: MODERN_META } });
+    expect(listed.result.tools).toHaveLength(15);
   });
 
   it('announces readiness on stderr, never on stdout', async () => {

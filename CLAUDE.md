@@ -6,7 +6,7 @@ Claude Code instructions for the **ShipStatic MCP Server**.
 
 **The version says which platform it speaks to: the 3.x MCP speaks to the 3.x platform.** The package is a library as well as an executable, so its exports are part of what the number promises: **an added export is a minor** (2.9.5 added `forbiddenHint` in a patch, the one slip), a removed or renamed one is a major, and a reworded string an agent reads is a patch. A major is a true major for consumers: a renamed tool, a credential variable no longer read, or a changed meaning in a field an agent branches on (a described `z.string()` refuses nothing at the schema boundary, so a changed word breaks workflows silently). Each major's breaks are listed here:
 
-- **3.0.0: the MCP SDK is v2** (`@modelcontextprotocol/server`). `createServer` returns, and `registerAccountTools` takes, v2's `McpServer`, so a consumer that composes them moves to the v2 SDK in the same step. An unknown tool is answered with a JSON-RPC protocol error (`-32602`), as the specification has it, instead of an `isError` result. Every `inputSchema` and `outputSchema` declares JSON Schema 2020-12, the specification's default dialect, in place of draft-07; what each accepts and returns is unchanged.
+- **3.0.0: the MCP SDK is v2** (`@modelcontextprotocol/server`). `createServer` returns, and `registerAccountTools` takes, v2's `McpServer`, so a consumer that composes them moves to the v2 SDK in the same step. An unknown tool is answered with a JSON-RPC protocol error (`-32602`), as the specification has it, instead of an `isError` result. Every `inputSchema` and `outputSchema` declares JSON Schema 2020-12, the specification's default dialect, in place of draft-07; what each accepts and returns is unchanged. Added, not broken: stdio serves the 2026-07-28 revision beside the 2025 ones, through the SDK's `serveStdio`, where the connection's first message picks the revision.
 - **2.0.0: `Domain.status` means the domain's standing** (`live`, `unlinked`, `unverified`, `paused`), not the DNS enum (`pending`, `partial`, `success`); the DNS fact is the `verification` field beside it. A workflow branching on `"success"` stops matching, silently, because `DomainStatusSchema` is a described `z.string()`.
 - **1.0.0: `SHIP_API_KEY` is no longer read**, and the delete tools were renamed (`deployments_remove` → `deployments_delete`, `domains_remove` → `domains_delete`).
 
@@ -37,7 +37,7 @@ Keep the public surface coherent: one ShipStatic MCP, two doors in.
 
 ```
 src/
-├── bin.ts        # THE EXECUTABLE (dist/bin.js): env read, Ship construction, stdio transport
+├── bin.ts        # THE EXECUTABLE (dist/bin.js): env read, Ship construction, the SDK's serveStdio (both protocol revisions)
 ├── index.ts      # The LIBRARY entry: curated exports, no side effects
 ├── server.ts     # createServer(ship, {version, via}): stdio's own upload tool, INSTRUCTIONS, hints and `call`
 ├── tools.ts      # TOOLS (the registry: one row per tool) + registerAccountTools(), the 14 identical on EVERY transport
@@ -333,7 +333,7 @@ tests/
 │   ├── docs-contract.test.ts    # fence: README, server.json and the manifest against the code
 │   ├── test-integrity.test.ts   # fence: every test file reaches src/
 │   ├── test-naming.test.ts      # fence: the layout law
-│   └── worker-safety.test.ts    # fence: no node: builtin in the LIBRARY graph
+│   └── worker-safety.test.ts    # fence: no Node builtin in the LIBRARY graph
 ├── fixtures/builders.ts         # the only fixture source: wire shapes, cited
 ├── mocks/ship.ts                # the one fake, typed against the SDK contract
 ├── harness.ts                   # real Client ↔ real server, InMemoryTransport
@@ -382,7 +382,7 @@ production).
 | the `ErrorType` sweep in `call.test.ts` | An error arm nobody thought about. It enumerates `Object.values(ErrorType)`, so "exhaustive" is derived; coverage is blind here because a few arms exercise every branch. Bidirectional: a hint added to `call.ts` without recording it in `HINTED` turns red, and so does one removed. |
 | `test-naming.test.ts` | Layout drift: a filename describing the test instead of its subject, a mirror file with no `src/` counterpart, an aspect split not recorded below. |
 | `coverage.thresholds` | Coverage decay. 100/100/100/100: no in-process-unreachable corner, so an untested new tool fails the run. |
-| `worker-safety.test.ts` | A `node:` builtin entering the graph `index.ts` exposes, resolved with the export conditions wrangler bundles a Worker with (the MCP SDK picks its runtime shims by them), which the hosted transport imports; otherwise it shows only when the hosted build fails, after a publish. `bin.ts` is exempt by construction, and a second assertion proves the probe can SEE a builtin. |
+| `worker-safety.test.ts` | A Node builtin (`node:fs` or a bare `fs`) entering the graph `index.ts` exposes, resolved with the export conditions wrangler bundles a Worker with (the MCP SDK picks its runtime shims by them), which the hosted transport imports; otherwise it shows only when the hosted build fails, after a publish. `bin.ts` is exempt by construction, and a second assertion proves the probe can SEE a builtin. |
 | the `SHIP_*` sweep in `vocabulary.test.ts` | A SHARED string naming how ONE door authenticates, which would send a hosted user's deploy to the wrong account. Derived from the export maps, and a second row proves the probe can SEE a variable name. |
 | the `ACCOUNT_TOOL_NAMES` comparison in `server.test.ts` | The exported name list drifting from the registrations, both directions, through a real `tools/list`. It lets the hosted transport state its catalogue as `[UPLOAD_TOOL_NAME, ...ACCOUNT_TOOL_NAMES]`. |
 

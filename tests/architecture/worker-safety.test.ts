@@ -1,3 +1,4 @@
+import { isBuiltin } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
@@ -32,7 +33,7 @@ const SRC = fileURLToPath(new URL('../../src/', import.meta.url));
 const WORKER_CONDITIONS = ['workerd', 'worker', 'browser'];
 
 /**
- * Every `node:` specifier reachable from an entry point.
+ * Every Node builtin reachable from an entry point, `node:` prefixed or bare.
  *
  * `platform: 'node'` deliberately — builtins then resolve as EXTERNAL and land
  * in the metafile, where they can be counted. Under `platform: 'neutral'` they
@@ -76,7 +77,8 @@ async function builtinsReachableFrom(entry: string): Promise<string[]> {
   const found = new Set<string>();
   for (const input of Object.values(result.metafile.inputs)) {
     for (const imported of input.imports) {
-      if (imported.path.startsWith('node:')) found.add(imported.path);
+      // Either spelling: `node:fs` and a bare `fs` are the same builtin.
+      if (isBuiltin(imported.path)) found.add(imported.path);
     }
   }
   return [...found].sort();
@@ -86,7 +88,7 @@ describe('worker safety', () => {
   it('the library entry reaches no Node builtin', async () => {
     expect(
       await builtinsReachableFrom('index.ts'),
-      'A `node:` builtin entered the graph the Workers-hosted transport imports. ' +
+      'A Node builtin entered the graph the Workers-hosted transport imports. ' +
         'If it arrived with a new export, that export belongs behind its own entry ' +
         "point — do not weaken this fence to admit it. See this file's header.",
     ).toEqual([]);

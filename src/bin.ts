@@ -5,7 +5,7 @@
  * library and stays inert.
  */
 import { createRequire } from 'node:module';
-import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import Ship from '@shipstatic/ship';
 import { normalizeVia, SHIP_ENV, SHIP_VIA_ENV } from '@shipstatic/types';
 import { createServer } from './server.js';
@@ -23,13 +23,10 @@ async function main() {
   // Unset, this executable is the `mcp` origin. A wrapper that composes this
   // invocation names its own surface through `SHIP_VIA_ENV`, the slot the CLI
   // shares. An unrecognized label is dropped, so a typo records `mcp`.
-  const server = createServer(ship, {
-    version,
-    via: normalizeVia(process.env[SHIP_VIA_ENV]),
-    platform: process.platform,
-  });
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  const via = normalizeVia(process.env[SHIP_VIA_ENV]);
+  // The SDK's stdio entry: the connection's first message picks the protocol
+  // revision (2025 or 2026-07-28), and the factory builds its one server.
+  serveStdio(() => createServer(ship, { version, via, platform: process.platform }));
   console.error('ShipStatic MCP Server running on stdio');
 }
 
