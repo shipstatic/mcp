@@ -20,9 +20,9 @@ Add the [ShipStatic plugin](https://chatgpt.com/plugins/shipstatic) from its pag
 
 ### Claude
 
-Connect ShipStatic from [its page in Claude](https://claude.ai/directory/connectors/shipstatic). There is nothing to paste, and Claude asks you to sign in to ShipStatic.
+Add the [ShipStatic connector](https://claude.ai/directory/connectors/shipstatic) from its page in Claude. There is nothing to paste, and Claude asks you to sign in to ShipStatic.
 
-Using Claude Code or Cowork? Add the [ShipStatic plugin](https://claude.ai/plugins/id/5f61d1e1-dc71-4102-b9cc-1466e9cf2480%40anthropic-plugin-directory). It also teaches Claude how to publish.
+ShipStatic is also in [Claude's plugin directory](https://claude.ai/plugins/id/5f61d1e1-dc71-4102-b9cc-1466e9cf2480%40anthropic-plugin-directory).
 
 ### Claude Code
 
@@ -164,7 +164,7 @@ The [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=
 | Surface | Reach it |
 |---------|----------|
 | **[ChatGPT](https://chatgpt.com/plugins/shipstatic)** | Add it from its page in ChatGPT |
-| **[Claude](https://claude.ai/directory/connectors/shipstatic)** | Connect it from its page in Claude |
+| **[Claude](https://claude.ai/directory/connectors/shipstatic)** | Add it from its page in Claude |
 | **[CLI and SDK](https://github.com/shipstatic/ship)** | `npx @shipstatic/ship ./dist` |
 | **[VS Code](https://marketplace.visualstudio.com/items?itemName=shipstatic.ship-vscode)** | Search "ShipStatic" in the Extensions view; also on [Open VSX](https://open-vsx.org/extension/shipstatic/ship-vscode) |
 | **[Plugin](https://github.com/shipstatic/plugin)** | Install it in Cursor, Claude Code, Codex or Gemini CLI |
