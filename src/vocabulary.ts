@@ -214,9 +214,9 @@ export const INSTRUCTION_BLOCKS = {
     'The response includes a claim URL. Always show the deployment URL and the claim URL to the user, so they can keep the site permanently.',
   conceptsHeader: 'Concepts:',
   deploymentConcept:
-    '- Deployment: an immutable set of files with an instant URL (e.g. happy-cat-abc1234.shipstatic.com). No setup needed.',
+    '- Deployment: an immutable set of files with an instant URL (e.g. happy-cat-abc1234.shipstatic.com), for the user and their team to test. It never changes: a new version gets a new URL. No setup needed.',
   domainConcept:
-    '- Domain: a name pointing to a deployment. Optional. A ShipStatic domain (e.g. yourname.shipstatic.com) needs no setup; a custom domain (e.g. www.example.com) needs DNS records. Subdomains only, not apex domains.',
+    '- Domain: a name pointing to a deployment, and what the user shares with their audience: it stays the same when they publish a new version. Optional. A ShipStatic domain (e.g. yourname.shipstatic.com) needs no setup; a custom domain (e.g. www.example.com) needs DNS records. Subdomains only, not apex domains.',
   domainWorkflow:
     'To give a deployment a ShipStatic domain: domains_validate → domains_set with the domain and the deployment. It is live at once, with no DNS. To add a custom domain: domains_validate → domains_set → domains_records (show DNS records to user) → user configures DNS → domains_verify, only while its `status` is `unverified` → domains_set with the deployment to serve. A domain serves nothing until a deployment is linked, so ask the user which one and link it. Read `status` to know where a domain stands: `unverified` means its DNS records are not configured yet, `unlinked` means DNS is right and nothing is published there, `live` means it serves, `paused` means the plan has no room for it.',
 } as const;
